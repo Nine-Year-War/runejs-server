@@ -39,6 +39,11 @@ export enum TaskBreakType {
      * This task gets stopped when the player moves
      */
     ON_MOVE,
+
+    /**
+     * This task gets stopped when the player makes manual move
+     */
+    ON_MANUAL_MOVE,
 }
 
 /**

@@ -21,6 +21,11 @@ export abstract class ActorTask<TActor extends Actor = Actor> extends Task {
     private walkingQueueSubscription: Subscription | null = null;
 
     /**
+     * A function that is called when a movement is started or cancelled on the actor.
+     */
+    private manualMoveSub?: Subscription;
+
+    /**
      * @param actor The actor executing this task.
      * @param config The task configuration.
      */
@@ -42,6 +47,9 @@ export abstract class ActorTask<TActor extends Actor = Actor> extends Task {
         if (this.walkingQueueSubscription) {
             this.walkingQueueSubscription.unsubscribe();
         }
+        if (this.manualMoveSub) {
+            this.manualMoveSub.unsubscribe();
+        }
     }
 
     /**
@@ -53,14 +61,21 @@ export abstract class ActorTask<TActor extends Actor = Actor> extends Task {
      * TODO (jameskmonger) unit test this
      */
     private listenForMovement(): void {
-        if (!this.breaksOn(TaskBreakType.ON_MOVE)) {
-            return;
+        if (this.breaksOn(TaskBreakType.ON_MOVE)) {
+            setImmediate(() => {
+                this.walkingQueueSubscription = this.actor.walkingQueue.movementQueued$.subscribe(() => {
+                    this.stop();
+                });
+            });
         }
 
-        setImmediate(() => {
-            this.walkingQueueSubscription = this.actor.walkingQueue.movementQueued$.subscribe(() => {
-                this.stop();
+        // Listen specifically for manual clicks
+        if (this.breaksOn(TaskBreakType.ON_MANUAL_MOVE)) {
+            setImmediate(() => {
+                this.manualMoveSub = this.actor.walkingQueue.manualMovementQueued$.subscribe(() => {
+                    this.stop();
+                });
             });
-        });
+        }
     }
 }
