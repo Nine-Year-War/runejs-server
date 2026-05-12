@@ -146,6 +146,10 @@ export class Position {
         return Math.abs(Math.sqrt((this.x - other.x) * (this.x - other.x) + (this.y - other.y) * (this.y - other.y)));
     }
 
+    public getChebyshevDistance(other: Position): number {
+        return Math.max(Math.abs(this.x - other.x), Math.abs(this.y - other.y));
+    }
+
     public fromDirection(direction: number): Position {
         return new Position(this.x + directionDeltaX[direction], this.y + directionDeltaY[direction], this.level);
     }
