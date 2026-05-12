@@ -1,5 +1,6 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 
 const walkPacket = (player: Player, packet: PacketData) => {
     const { buffer, packetSize, packetId } = packet;
@@ -22,6 +23,7 @@ const walkPacket = (player: Player, packet: PacketData) => {
     const walkingQueue = player.walkingQueue;
 
     player.actionsCancelled.next('manual-movement');
+    walkingQueue.manualMovementQueued.next(new Position(firstX, firstY));
 
     walkingQueue.clear();
     walkingQueue.valid = true;

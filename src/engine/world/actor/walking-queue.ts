@@ -11,8 +11,10 @@ import type { Actor } from './actor';
 export class WalkingQueue {
     public readonly movementQueued = new Subject<Position>();
     public readonly movementEvent = new Subject<Position>();
+    public readonly manualMovementQueued = new Subject<Position>();
     public readonly movementQueued$ = this.movementQueued.asObservable();
     public readonly movementEvent$ = this.movementEvent.asObservable();
+    public readonly manualMovementQueued$ = this.manualMovementQueued.asObservable();
 
     private queue: Position[];
     private _valid: boolean;
