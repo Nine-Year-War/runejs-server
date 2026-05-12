@@ -28,7 +28,8 @@
         "fin": "npm run typecheck && npm run lint:fin && npm run format:fin && npm run test:fin",
         "test": "jest",
         "test:fin": "jest --silent --reporters=\"summary\"",
-        "typecheck": "tsc -p ./ --noEmit"
+        "typecheck": "tsc -p ./ --noEmit",
+        "docker:start": "docker-compose build && docker-compose up"
     },
     "repository": {
         "type": "git",
