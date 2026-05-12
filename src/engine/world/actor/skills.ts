@@ -96,7 +96,7 @@ export class SkillShortcut {
     public constructor(
         private skills: Skills,
         private skillName: SkillName,
-    ) {}
+    ) { }
 
     public addExp(exp: number): void {
         this.skills.addExp(this.skillName, exp);

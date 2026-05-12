@@ -26,7 +26,8 @@ export const activate = (task: TaskExecutor<MagicOnNPCAction>, elapsedTicks: num
     player.walkingQueue.clear();
 
     //npc world index would be -1 for players
-    player.outgoingPackets.sendProjectile(player.position, offsetX, offsetY, 250, 40, 36, 100, npc.worldIndex + 1, 1);
+    //player.outgoingPackets.sendProjectile(player.position, offsetX, offsetY, 250, 40, 36, 100, npc.worldIndex + 1, 1);
+    player.outgoingPackets.sendProjectile(player.position, offsetX, offsetY, 106, 36, 36, 100, npc.worldIndex + 1, 1);
     console.info(`${player.username} smites ${npc.name} with ${spells[buttonId]}`);
 };
 
