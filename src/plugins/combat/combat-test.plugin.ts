@@ -1,6 +1,6 @@
 import { NpcInteractionAction, NpcInteractionActionHook } from "@engine/action/pipe/npc-interaction.action";
 import { PlayerInteractionAction, PlayerInteractionActionHook } from "@engine/action/pipe/player-interaction.action";
-import { NpcCombatTask } from "./npc-combat-task";
+import { ActorCombatTask } from "../../engine/task/impl/actor-combat-task";
 
 /**
  * NPC combat entry point.
@@ -11,12 +11,14 @@ import { NpcCombatTask } from "./npc-combat-task";
  */
 const activate_npc_combat = ({ player, npc }: NpcInteractionAction) => {
     const isRanged = true; // player.equipment.hasType('bow');
-    player.enqueueBaseTask(new NpcCombatTask(player, npc, isRanged));
+    player.enqueueBaseTask(new ActorCombatTask(player, npc, isRanged));
 };
 
 const activate_player_combat = ({ player, otherPlayer }: PlayerInteractionAction) => {
     player.outgoingPackets.chatboxMessage(`Combat initiated with ${otherPlayer.username}.`);
     console.info(`PvP combat initiated between ${player.username} and ${otherPlayer.username}`);
+    const isRanged = false; // TODO: equipment check
+    player.enqueueBaseTask(new ActorCombatTask(player, otherPlayer, isRanged));
 };
 
 export default {

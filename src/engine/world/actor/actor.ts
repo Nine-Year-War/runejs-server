@@ -20,6 +20,7 @@ import type { Animation, Graphic } from './update-flags';
 import { UpdateFlags } from './update-flags';
 import { isNpc } from './util';
 import { WalkingQueue } from './walking-queue';
+import { Combat } from './combat';
 
 export type ActorType = 'player' | 'npc';
 
@@ -34,6 +35,7 @@ export abstract class Actor {
     public readonly inventory: ItemContainer = new ItemContainer(28);
     public readonly bank: ItemContainer = new ItemContainer(376);
     public readonly actionPipeline = new ActionPipeline(this);
+    public readonly combat: Combat = new Combat(this);
 
     /**
      * The map of available metadata for this actor.
